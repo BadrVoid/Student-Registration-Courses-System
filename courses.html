@@ -2,12 +2,11 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WEC | Course Catalog</title>
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
     <nav class="navbar">
@@ -27,200 +26,89 @@
 
         <div class="page-header">
             <div>
-                <h1>Fall 2026 Course Catalog</h1>
-                <p>
-                    Browse available courses, check seat capacities,
-                    view prerequisites, and register for classes.
-                </p>
+                <span class="card-subtitle">ACADEMIC REGISTRATION</span>
+                <h1 class="page-title">Course Catalog</h1>
+                <p>Browse available courses and view their details.</p>
             </div>
         </div>
 
-        <div class="grid-3">
+        <div class="courses-grid">
 
-            <!-- Course 1: Data Structures -->
-            <div class="card">
-                <div class="card-header">
-                    <div>
-                        <span class="card-subtitle">CS202 • 3 Credits</span>
-                        <h3 class="card-title">Data Structures</h3>
-                    </div>
-                    <span>Seats: 24 / 30</span>
-                </div>
-
-                <p class="course-description">
-                    Advanced linear and non-linear data structures including
-                    trees, graphs, heaps, hash tables, and algorithm complexity analysis.
-                </p>
-
-                <div class="course-info">
-                    <div><strong>Instructor:</strong> Dr. Tarek Ahmed</div>
-                    <div><strong>Schedule:</strong> Sun/Tue 10:00 AM - 11:30 AM</div>
-                    <div><strong>Prerequisite:</strong> CS101 (Passed)</div>
-                </div>
-
-                <div class="course-actions">
-                    <a href="course-details.html?id=CS202"
-                       class="btn btn-outline">Details</a>
-
-                    <button onclick="registerCourse('CS202')"
-                            class="btn btn-primary">Register</button>
+            <div class="card course-card">
+                <span class="card-subtitle">CS202</span>
+                <h2 class="card-title">Data Structures</h2>
+                <p class="text-muted">Computer Engineering Department</p>
+                <p>Instructor: Dr. Tarek Ahmed</p>
+                <p>Sun / Tue 10:00 AM - 11:30 AM</p>
+                <p class="detail-success">24 / 30 Seats Available</p>
+                <div class="course-card-actions">
+                    <a href="course-details.html?id=CS202" class="btn btn-outline">Details</a>
+                    <button class="btn btn-primary" onclick="registerCourse('Data Structures')">Register</button>
                 </div>
             </div>
 
-
-            <!-- Course 2: Logic Design -->
-            <div class="card">
-                <div class="card-header">
-                    <div>
-                        <span class="card-subtitle">CE211 • 3 Credits</span>
-                        <h3 class="card-title">Logic Design</h3>
-                    </div>
-                    <span>Seats: 28 / 35</span>
-                </div>
-
-                <p class="course-description">
-                    Boolean algebra, Karnaugh map simplifications,
-                    combinational and sequential logic circuits,
-                    flip-flops, counters, and registers.
-                </p>
-
-                <div class="course-info">
-                    <div><strong>Instructor:</strong> Dr. Michael Youssef</div>
-                    <div><strong>Schedule:</strong> Mon/Wed 08:30 AM - 10:00 AM</div>
-                    <div><strong>Prerequisite:</strong> None</div>
-                </div>
-
-                <div class="course-actions">
-                    <a href="course-details.html?id=CE211"
-                       class="btn btn-outline">Details</a>
-
-                    <button onclick="registerCourse('CE211')"
-                            class="btn btn-primary">Register</button>
+            <div class="card course-card">
+                <span class="card-subtitle">CE211</span>
+                <h2 class="card-title">Logic Design</h2>
+                <p class="text-muted">Computer Engineering Department</p>
+                <p>Instructor: Dr. Michael Youssef</p>
+                <p>Mon / Wed 08:30 AM - 10:00 AM</p>
+                <p class="detail-success">28 / 35 Seats Available</p>
+                <div class="course-card-actions">
+                    <a href="course-details.html?id=CE211" class="btn btn-outline">Details</a>
+                    <button class="btn btn-primary" onclick="registerCourse('Logic Design')">Register</button>
                 </div>
             </div>
 
-
-            <!-- Course 3: Artificial Intelligence -->
-            <div class="card course-full">
-                <div class="card-header">
-                    <div>
-                        <span class="card-subtitle">AI301 • 3 Credits</span>
-                        <h3 class="card-title">Artificial Intelligence</h3>
-                    </div>
-                    <span>FULL</span>
-                </div>
-
-                <p class="course-description">
-                    Introduction to search algorithms, heuristic evaluation,
-                    knowledge representation, propositional logic,
-                    and machine learning fundamentals.
-                </p>
-
-                <div class="course-info">
-                    <div><strong>Instructor:</strong> Dr. Samia Kamal</div>
-                    <div><strong>Schedule:</strong> Thu 01:00 PM - 04:00 PM</div>
-                    <div><strong>Prerequisite:</strong> CS202</div>
-                </div>
-
-                <div class="course-actions">
-                    <a href="course-details.html?id=AI301"
-                       class="btn btn-outline">Details</a>
-
-                    <span class="btn btn-disabled">Capacity Full</span>
+            <div class="card course-card">
+                <span class="card-subtitle">AI301</span>
+                <h2 class="card-title">Artificial Intelligence</h2>
+                <p class="text-muted">Artificial Intelligence Department</p>
+                <p>Instructor: Dr. Samia Kamal</p>
+                <p>Thu 01:00 PM - 04:00 PM</p>
+                <p class="text-danger">Capacity Full</p>
+                <div class="course-card-actions">
+                    <a href="course-details.html?id=AI301" class="btn btn-outline">Details</a>
+                    <button class="btn btn-disabled" disabled>Capacity Full</button>
                 </div>
             </div>
 
-
-            <!-- Course 4: Database Systems -->
-            <div class="card">
-                <div class="card-header">
-                    <div>
-                        <span class="card-subtitle">IS201 • 3 Credits</span>
-                        <h3 class="card-title">Database Systems</h3>
-                    </div>
-                    <span>Seats: 15 / 25</span>
-                </div>
-
-                <p class="course-description">
-                    Relational database models, ER diagrams, SQL DDL/DML,
-                    normalization up to 3NF, transactions, and indexing strategies.
-                </p>
-
-                <div class="course-info">
-                    <div><strong>Instructor:</strong> Dr. Sherif Hassan</div>
-                    <div><strong>Schedule:</strong> Sun/Tue 01:00 PM - 02:30 PM</div>
-                    <div><strong>Prerequisite:</strong> None</div>
-                </div>
-
-                <div class="course-actions">
-                    <a href="course-details.html?id=IS201"
-                       class="btn btn-outline">Details</a>
-
-                    <button onclick="registerCourse('IS201')"
-                            class="btn btn-primary">Register</button>
+            <div class="card course-card">
+                <span class="card-subtitle">IS201</span>
+                <h2 class="card-title">Database Systems</h2>
+                <p class="text-muted">Information Systems Department</p>
+                <p>Instructor: Dr. Sherif Hassan</p>
+                <p>Sun / Tue 01:00 PM - 02:30 PM</p>
+                <p class="detail-success">15 / 25 Seats Available</p>
+                <div class="course-card-actions">
+                    <a href="course-details.html?id=IS201" class="btn btn-outline">Details</a>
+                    <button class="btn btn-primary" onclick="registerCourse('Database Systems')">Register</button>
                 </div>
             </div>
 
-
-            <!-- Course 5: Multivariable Calculus -->
-            <div class="card">
-                <div class="card-header">
-                    <div>
-                        <span class="card-subtitle">MA205 • 3 Credits</span>
-                        <h3 class="card-title">Multivariable Calculus</h3>
-                    </div>
-                    <span>Seats: 18 / 30</span>
-                </div>
-
-                <p class="course-description">
-                    Vectors, partial derivatives, gradient vectors,
-                    multiple integrals in Cartesian, cylindrical,
-                    and spherical coordinates, and vector fields.
-                </p>
-
-                <div class="course-info">
-                    <div><strong>Instructor:</strong> Dr. Nadia Mourad</div>
-                    <div><strong>Schedule:</strong> Thu 09:00 AM - 12:00 PM</div>
-                    <div><strong>Prerequisite:</strong> MA102</div>
-                </div>
-
-                <div class="course-actions">
-                    <a href="course-details.html?id=MA205"
-                       class="btn btn-outline">Details</a>
-
-                    <button onclick="registerCourse('MA205')"
-                            class="btn btn-primary">Register</button>
+            <div class="card course-card">
+                <span class="card-subtitle">MA205</span>
+                <h2 class="card-title">Multivariable Calculus</h2>
+                <p class="text-muted">Mathematics Department</p>
+                <p>Instructor: Dr. Nadia Mourad</p>
+                <p>Thu 09:00 AM - 12:00 PM</p>
+                <p class="detail-success">18 / 30 Seats Available</p>
+                <div class="course-card-actions">
+                    <a href="course-details.html?id=MA205" class="btn btn-outline">Details</a>
+                    <button class="btn btn-primary" onclick="registerCourse('Multivariable Calculus')">Register</button>
                 </div>
             </div>
 
-
-            <!-- Course 6: Software Engineering -->
-            <div class="card course-full">
-                <div class="card-header">
-                    <div>
-                        <span class="card-subtitle">SE303 • 3 Credits</span>
-                        <h3 class="card-title">Software Engineering</h3>
-                    </div>
-                    <span>FULL</span>
-                </div>
-
-                <p class="course-description">
-                    Software development life cycles, agile methodologies,
-                    requirements engineering, architectural patterns,
-                    and testing frameworks.
-                </p>
-
-                <div class="course-info">
-                    <div><strong>Instructor:</strong> Dr. Walid Khaled</div>
-                    <div><strong>Schedule:</strong> Mon/Wed 11:00 AM - 12:30 PM</div>
-                    <div><strong>Prerequisite:</strong> IS201</div>
-                </div>
-
-                <div class="course-actions">
-                    <a href="course-details.html?id=SE303"
-                       class="btn btn-outline">Details</a>
-
-                    <span class="btn btn-disabled">Capacity Full</span>
+            <div class="card course-card">
+                <span class="card-subtitle">SE303</span>
+                <h2 class="card-title">Software Engineering</h2>
+                <p class="text-muted">Software Engineering Department</p>
+                <p>Instructor: Dr. Walid Khaled</p>
+                <p>Mon / Wed 11:00 AM - 12:30 PM</p>
+                <p class="text-danger">Capacity Full</p>
+                <div class="course-card-actions">
+                    <a href="course-details.html?id=SE303" class="btn btn-outline">Details</a>
+                    <button class="btn btn-disabled" disabled>Capacity Full</button>
                 </div>
             </div>
 
@@ -231,6 +119,6 @@
         Student Course Registration System &bull; &commat; 2026
     </footer>
 
-      <script src="app.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
