@@ -11,36 +11,35 @@ document.addEventListener("DOMContentLoaded", () => {
             const fullName = document.getElementById("reg-name").value.trim();
             const studentId = document.getElementById("reg-id").value.trim();
             const email = document.getElementById("reg-email").value.trim();
-            const pass = document.getElementById("reg-pass").value;
-            const confirmPass = document.getElementById("reg-confirm-pass").value;
+            const password = document.getElementById("reg-pass").value;
+            const confirmPassword = document.getElementById("reg-confirm-pass").value;
 
-            if (!fullName || !studentId || !email || !pass || !confirmPass) {
+            if (!fullName || !studentId || !email || !password || !confirmPassword) {
                 alert("Please fill in all required fields.");
                 return;
             }
 
             if (!/^\d+$/.test(studentId)) {
-                alert("University Student ID must contain numbers only.");
+                alert("Student ID must contain numbers only.");
                 return;
             }
 
             if (!email.includes("@") || !email.includes(".")) {
-                alert("Please enter a valid academic email address.");
+                alert("Please enter a valid email address.");
                 return;
             }
 
-            if (pass.length < 8) {
-                alert("Password must be at least 8 characters long.");
+            if (password.length < 8) {
+                alert("Password must be at least 8 characters.");
                 return;
             }
 
-            if (pass !== confirmPass) {
+            if (password !== confirmPassword) {
                 alert("Passwords do not match.");
                 return;
             }
 
-            alert("Account created successfully! Redirecting to login...");
-
+            alert("Account created successfully!");
             window.location.href = "index.html";
         });
     }
@@ -56,14 +55,13 @@ document.addEventListener("DOMContentLoaded", () => {
             const loginPass = document.getElementById("login-pass").value;
 
             if (!loginId || !loginPass) {
-                alert("Please enter both your University ID and Password.");
+                alert("Please enter your ID and password.");
                 return;
             }
 
             if (loginId === "admin") {
 
                 if (loginPass === "admin123") {
-
                     localStorage.setItem(
                         "wec_currentUser",
                         JSON.stringify({
@@ -73,7 +71,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     );
 
                     window.location.href = "admin-dashboard.html";
-
                 } else {
                     alert("Invalid Administrator password.");
                 }
@@ -82,12 +79,12 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             if (!/^\d+$/.test(loginId)) {
-                alert("University Student ID must contain numbers only.");
+                alert("Student ID must contain numbers only.");
                 return;
             }
 
             if (loginPass.length < 8) {
-                alert("Password must be at least 8 characters long.");
+                alert("Password must be at least 8 characters.");
                 return;
             }
 
@@ -95,163 +92,180 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    const courses = [
-        {
-            id: "CS202",
+    const courses = {
+        CS202: {
             name: "Data Structures",
             department: "Computer Engineering Department",
             instructor: "Dr. Tarek Ahmed",
             schedule: "Sun / Tue 10:00 AM - 11:30 AM",
             location: "Building B, Hall 304",
             prerequisite: "CS101 (Satisfied)",
-            seats: 6,
+            seats: "6 Seats Remaining",
             description: "This course explores advanced linear and non-linear data structures.",
-            syllabus: "Big-O, Recursion, Sorting, Linked Lists, Stacks, Queues, Binary Trees, BST, AVL Trees, Heaps, Hash Tables and Graphs."
+            syllabus: [
+                "Weeks 1–3: Big-O, Recursion and Sorting",
+                "Weeks 4–6: Linked Lists, Stacks and Queues",
+                "Weeks 7–9: Binary Trees, BST and AVL Trees",
+                "Weeks 10–12: Heaps and Hash Tables",
+                "Weeks 13–15: Graphs, BFS and DFS"
+            ]
         },
-        {
-            id: "CE211",
+
+        CE211: {
             name: "Logic Design",
             department: "Computer Engineering Department",
             instructor: "Dr. Michael Youssef",
             schedule: "Mon / Wed 08:30 AM - 10:00 AM",
             location: "Building A, Hall 201",
             prerequisite: "None",
-            seats: 7,
-            description: "Boolean algebra, Karnaugh maps, combinational and sequential circuits.",
-            syllabus: "Boolean Algebra, Logic Gates, K-Maps, Multiplexers, Decoders, Flip-Flops and Counters."
+            seats: "7 Seats Remaining",
+            description: "Study of Boolean algebra and digital logic circuits.",
+            syllabus: [
+                "Boolean Algebra",
+                "Logic Gates",
+                "Karnaugh Maps",
+                "Multiplexers and Decoders",
+                "Flip-Flops and Counters"
+            ]
         },
-        {
-            id: "AI301",
+
+        AI301: {
             name: "Artificial Intelligence",
             department: "Artificial Intelligence Department",
             instructor: "Dr. Samia Kamal",
             schedule: "Thu 01:00 PM - 04:00 PM",
             location: "Building C, Hall 105",
             prerequisite: "CS202",
-            seats: 0,
-            description: "Introduction to search algorithms, knowledge representation and machine learning.",
-            syllabus: "Search Algorithms, BFS, DFS, Heuristics, Knowledge Representation and Machine Learning."
+            seats: "Capacity Full",
+            description: "Introduction to artificial intelligence and machine learning.",
+            syllabus: [
+                "Introduction to AI",
+                "Search Algorithms",
+                "BFS and DFS",
+                "Heuristic Search",
+                "Machine Learning"
+            ]
         },
-        {
-            id: "IS201",
+
+        IS201: {
             name: "Database Systems",
             department: "Information Systems Department",
             instructor: "Dr. Sherif Hassan",
             schedule: "Sun / Tue 01:00 PM - 02:30 PM",
             location: "Building B, Hall 210",
             prerequisite: "None",
-            seats: 10,
-            description: "Relational database models, ER diagrams, SQL and normalization.",
-            syllabus: "ER Diagrams, SQL, Joins, Subqueries, Normalization, Transactions and Indexing."
+            seats: "10 Seats Remaining",
+            description: "Introduction to relational databases and SQL.",
+            syllabus: [
+                "Database Concepts",
+                "ER Diagrams",
+                "SQL Queries",
+                "Joins and Subqueries",
+                "Normalization"
+            ]
         },
-        {
-            id: "MA205",
+
+        MA205: {
             name: "Multivariable Calculus",
             department: "Mathematics Department",
             instructor: "Dr. Nadia Mourad",
             schedule: "Thu 09:00 AM - 12:00 PM",
             location: "Building A, Hall 110",
             prerequisite: "MA102",
-            seats: 12,
-            description: "Vectors, partial derivatives, multiple integrals and vector fields.",
-            syllabus: "Vectors, Partial Derivatives, Gradient, Multiple Integrals and Vector Fields."
+            seats: "12 Seats Remaining",
+            description: "Study of multivariable functions and calculus.",
+            syllabus: [
+                "Vectors",
+                "Partial Derivatives",
+                "Gradient",
+                "Multiple Integrals",
+                "Vector Fields"
+            ]
         },
-        {
-            id: "SE303",
+
+        SE303: {
             name: "Software Engineering",
             department: "Software Engineering Department",
             instructor: "Dr. Walid Khaled",
             schedule: "Mon / Wed 11:00 AM - 12:30 PM",
             location: "Building C, Hall 202",
             prerequisite: "IS201",
-            seats: 0,
-            description: "Software development life cycles, agile methodologies and testing.",
-            syllabus: "SDLC, Agile, Requirements, UML, Design Patterns and Software Testing."
+            seats: "Capacity Full",
+            description: "Introduction to software development processes and methodologies.",
+            syllabus: [
+                "Software Development Life Cycle",
+                "Agile Methodology",
+                "Requirements Engineering",
+                "UML Diagrams",
+                "Software Testing"
+            ]
         }
-    ];
+    };
 
-    let registeredCourses = [];
+    window.registerCourse = function (courseName) {
+        alert("You have successfully registered for " + courseName + "!");
+    };
 
-    function registerCourse(id) {
+    if (window.location.pathname.includes("course-details.html")) {
 
-        let course = courses.find(c => c.id === id);
+        const id = new URLSearchParams(window.location.search).get("id");
+        const course = courses[id];
 
-        if (!course) {
-            alert("Course not found!");
-            return;
-        }
+        if (course) {
 
-        if (registeredCourses.includes(id)) {
-            alert("You are already registered for this course!");
-            return;
-        }
+            document.title = "WEC | " + course.name;
 
-        if (course.seats === 0) {
-            alert("Sorry! This course is full.");
-            return;
-        }
+            document.getElementById("courseName").textContent = course.name;
 
-        registeredCourses.push(id);
-        course.seats--;
+            document.getElementById("courseDepartment").textContent =
+                id + " • " + course.department;
 
-        alert("Registration successful!");
+            document.getElementById("courseDescription").textContent =
+                course.description;
 
-        console.log("Registered Courses:", registeredCourses);
-    }
+            document.getElementById("courseInstructor").textContent =
+                course.instructor;
 
-    window.registerCourse = registerCourse;
+            document.getElementById("courseSchedule").textContent =
+                course.schedule;
 
-    function showCourseDetails() {
+            document.getElementById("courseLocation").textContent =
+                course.location;
 
-        let params = new URLSearchParams(window.location.search);
-        let id = params.get("id");
+            document.getElementById("coursePrerequisite").textContent =
+                course.prerequisite;
 
-        let course = courses.find(c => c.id === id);
+            document.getElementById("courseSeats").textContent =
+                course.seats;
 
-        if (!course) {
-            document.querySelector(".course-title").textContent = "Course Not Found";
-            return;
-        }
+            const syllabus = document.getElementById("courseSyllabus");
 
-        document.querySelector(".course-title").textContent = course.name;
+            course.syllabus.forEach(topic => {
+                const li = document.createElement("li");
+                li.className = "syllabus-item";
+                li.textContent = topic;
+                syllabus.appendChild(li);
+            });
 
-        document.querySelector(".course-header-card .card-subtitle").textContent =
-            course.id + " • " + course.department;
+            const button = document.getElementById("registerBtn");
 
-        document.querySelector(".syllabus-intro").textContent =
-            course.description;
-
-        document.querySelector(".syllabus-list").innerHTML =
-            `<li class="syllabus-item">${course.syllabus}</li>`;
-
-        let rows = document.querySelectorAll(".course-detail-row");
-
-        rows[0].querySelector(".detail-value").textContent = course.instructor;
-        rows[1].querySelector(".detail-value").textContent = course.schedule;
-        rows[2].querySelector(".detail-value").textContent = course.location;
-        rows[3].querySelector(".detail-success").textContent = course.prerequisite;
-        rows[4].querySelector(".detail-success").textContent =
-            course.seats + " Seats Remaining";
-
-        let button = document.getElementById("registerBtn");
-
-        if (button) {
-
-            if (course.seats === 0) {
+            if (course.seats === "Capacity Full") {
                 button.textContent = "Capacity Full";
                 button.disabled = true;
             } else {
-                button.textContent = "Register for " + course.id;
-
+                button.textContent = "Register for Course";
                 button.onclick = function () {
-                    registerCourse(course.id);
+                    registerCourse(course.name);
                 };
             }
-        }
-    }
 
-    if (window.location.pathname.includes("course-details.html")) {
-        showCourseDetails();
+        } else {
+
+            document.getElementById("courseName").textContent =
+                "Course Not Found";
+
+            document.getElementById("registerBtn").disabled = true;
+        }
     }
 
 });
