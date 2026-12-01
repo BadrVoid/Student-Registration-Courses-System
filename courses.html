@@ -1,124 +1,149 @@
-
 <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>WEC | Courses Catalog</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
     <nav class="navbar">
-        <a href="student-dashboard.html" class="brand">
-            <span>WEC</span>University
-        </a>
+      <a href="student-dashboard.html" class="brand">
+        <span>WEC</span>University
+      </a>
 
-        <div class="nav-links">
-            <a href="student-dashboard.html">Dashboard</a>
-            <a href="courses.html" class="active">Course Catalog</a>
-            <a href="schedule.html">My Schedule</a>
-            <a href="index.html" class="logout-link">Logout</a>
-        </div>
+      <div class="nav-links">
+        <a href="student-dashboard.html">Dashboard</a>
+        <a href="courses.html" class="active">Course Catalog</a>
+        <a href="schedule.html">My Schedule</a>
+        <a href="index.html" class="logout-link">Logout</a>
+      </div>
     </nav>
 
     <main class="container">
+      <div class="page-header">
+        <div>
+          <span class="card-subtitle">ACADEMIC REGISTRATION</span>
+          <h1 class="page-title">Course Catalog</h1>
+          <p>Browse available courses and view their details.</p>
+        </div>
+      </div>
 
-        <div class="page-header">
-            <div>
-                <span class="card-subtitle">ACADEMIC REGISTRATION</span>
-                <h1 class="page-title">Course Catalog</h1>
-                <p>Browse available courses and view their details.</p>
-            </div>
+      <div class="grid-3">
+        <div class="card course-card">
+          <span class="card-subtitle">CS202</span>
+          <h2 class="card-title">Data Structures</h2>
+          <p class="text-muted">Computer Engineering Department</p>
+          <p>Instructor: Dr. Tarek Ahmed</p>
+          <p>Sun / Tue 10:00 AM - 11:30 AM</p>
+          <p class="detail-success">24 / 30 Seats Available</p>
+          <div class="course-card-actions">
+            <a href="course-details.html?id=CS202" class="btn btn-outline"
+              >Details</a
+            >
+            <button
+              class="btn btn-primary"
+              onclick="registerCourse('Data Structures')"
+            >
+              Register
+            </button>
+          </div>
         </div>
 
-        <div class="courses-grid">
-
-            <div class="card course-card">
-                <span class="card-subtitle">CS202</span>
-                <h2 class="card-title">Data Structures</h2>
-                <p class="text-muted">Computer Engineering Department</p>
-                <p>Instructor: Dr. Tarek Ahmed</p>
-                <p>Sun / Tue 10:00 AM - 11:30 AM</p>
-                <p class="detail-success">24 / 30 Seats Available</p>
-                <div class="course-card-actions">
-                    <a href="course-details.html?id=CS202" class="btn btn-outline">Details</a>
-                    <button class="btn btn-primary" onclick="registerCourse('Data Structures')">Register</button>
-                </div>
-            </div>
-
-            <div class="card course-card">
-                <span class="card-subtitle">CE211</span>
-                <h2 class="card-title">Logic Design</h2>
-                <p class="text-muted">Computer Engineering Department</p>
-                <p>Instructor: Dr. Michael Youssef</p>
-                <p>Mon / Wed 08:30 AM - 10:00 AM</p>
-                <p class="detail-success">28 / 35 Seats Available</p>
-                <div class="course-card-actions">
-                    <a href="course-details.html?id=CE211" class="btn btn-outline">Details</a>
-                    <button class="btn btn-primary" onclick="registerCourse('Logic Design')">Register</button>
-                </div>
-            </div>
-
-            <div class="card course-card">
-                <span class="card-subtitle">AI301</span>
-                <h2 class="card-title">Artificial Intelligence</h2>
-                <p class="text-muted">Artificial Intelligence Department</p>
-                <p>Instructor: Dr. Samia Kamal</p>
-                <p>Thu 01:00 PM - 04:00 PM</p>
-                <p class="text-danger">Capacity Full</p>
-                <div class="course-card-actions">
-                    <a href="course-details.html?id=AI301" class="btn btn-outline">Details</a>
-                    <button class="btn btn-disabled" disabled>Capacity Full</button>
-                </div>
-            </div>
-
-            <div class="card course-card">
-                <span class="card-subtitle">IS201</span>
-                <h2 class="card-title">Database Systems</h2>
-                <p class="text-muted">Information Systems Department</p>
-                <p>Instructor: Dr. Sherif Hassan</p>
-                <p>Sun / Tue 01:00 PM - 02:30 PM</p>
-                <p class="detail-success">15 / 25 Seats Available</p>
-                <div class="course-card-actions">
-                    <a href="course-details.html?id=IS201" class="btn btn-outline">Details</a>
-                    <button class="btn btn-primary" onclick="registerCourse('Database Systems')">Register</button>
-                </div>
-            </div>
-
-            <div class="card course-card">
-                <span class="card-subtitle">MA205</span>
-                <h2 class="card-title">Multivariable Calculus</h2>
-                <p class="text-muted">Mathematics Department</p>
-                <p>Instructor: Dr. Nadia Mourad</p>
-                <p>Thu 09:00 AM - 12:00 PM</p>
-                <p class="detail-success">18 / 30 Seats Available</p>
-                <div class="course-card-actions">
-                    <a href="course-details.html?id=MA205" class="btn btn-outline">Details</a>
-                    <button class="btn btn-primary" onclick="registerCourse('Multivariable Calculus')">Register</button>
-                </div>
-            </div>
-
-            <div class="card course-card">
-                <span class="card-subtitle">SE303</span>
-                <h2 class="card-title">Software Engineering</h2>
-                <p class="text-muted">Software Engineering Department</p>
-                <p>Instructor: Dr. Walid Khaled</p>
-                <p>Mon / Wed 11:00 AM - 12:30 PM</p>
-                <p class="text-danger">Capacity Full</p>
-                <div class="course-card-actions">
-                    <a href="course-details.html?id=SE303" class="btn btn-outline">Details</a>
-                    <button class="btn btn-disabled" disabled>Capacity Full</button>
-                </div>
-            </div>
-
+        <div class="card course-card">
+          <span class="card-subtitle">CE211</span>
+          <h2 class="card-title">Logic Design</h2>
+          <p class="text-muted">Computer Engineering Department</p>
+          <p>Instructor: Dr. Michael Youssef</p>
+          <p>Mon / Wed 08:30 AM - 10:00 AM</p>
+          <p class="detail-success">28 / 35 Seats Available</p>
+          <div class="course-card-actions">
+            <a href="course-details.html?id=CE211" class="btn btn-outline"
+              >Details</a
+            >
+            <button
+              class="btn btn-primary"
+              onclick="registerCourse('Logic Design')"
+            >
+              Register
+            </button>
+          </div>
         </div>
+
+        <div class="card course-card">
+          <span class="card-subtitle">AI301</span>
+          <h2 class="card-title">Artificial Intelligence</h2>
+          <p class="text-muted">Artificial Intelligence Department</p>
+          <p>Instructor: Dr. Samia Kamal</p>
+          <p>Thu 01:00 PM - 04:00 PM</p>
+          <p class="text-danger">Capacity Full</p>
+          <div class="course-card-actions">
+            <a href="course-details.html?id=AI301" class="btn btn-outline"
+              >Details</a
+            >
+            <button class="btn btn-disabled" disabled>Capacity Full</button>
+          </div>
+        </div>
+
+        <div class="card course-card">
+          <span class="card-subtitle">IS201</span>
+          <h2 class="card-title">Database Systems</h2>
+          <p class="text-muted">Information Systems Department</p>
+          <p>Instructor: Dr. Sherif Hassan</p>
+          <p>Sun / Tue 01:00 PM - 02:30 PM</p>
+          <p class="detail-success">15 / 25 Seats Available</p>
+          <div class="course-card-actions">
+            <a href="course-details.html?id=IS201" class="btn btn-outline"
+              >Details</a
+            >
+            <button
+              class="btn btn-primary"
+              onclick="registerCourse('Database Systems')"
+            >
+              Register
+            </button>
+          </div>
+        </div>
+
+        <div class="card course-card">
+          <span class="card-subtitle">MA205</span>
+          <h2 class="card-title">Multivariable Calculus</h2>
+          <p class="text-muted">Mathematics Department</p>
+          <p>Instructor: Dr. Nadia Mourad</p>
+          <p>Thu 09:00 AM - 12:00 PM</p>
+          <p class="detail-success">18 / 30 Seats Available</p>
+          <div class="course-card-actions">
+            <a href="course-details.html?id=MA205" class="btn btn-outline"
+              >Details</a
+            >
+            <button
+              class="btn btn-primary"
+              onclick="registerCourse('Multivariable Calculus')"
+            >
+              Register
+            </button>
+          </div>
+        </div>
+
+        <div class="card course-card">
+          <span class="card-subtitle">SE303</span>
+          <h2 class="card-title">Software Engineering</h2>
+          <p class="text-muted">Software Engineering Department</p>
+          <p>Instructor: Dr. Walid Khaled</p>
+          <p>Mon / Wed 11:00 AM - 12:30 PM</p>
+          <p class="text-danger">Capacity Full</p>
+          <div class="course-card-actions">
+            <a href="course-details.html?id=SE303" class="btn btn-outline"
+              >Details</a
+            >
+            <button class="btn btn-disabled" disabled>Capacity Full</button>
+          </div>
+        </div>
+      </div>
     </main>
 
-    <footer>
-        Student Course Registration System &bull; &commat; 2026
-    </footer>
+    <footer>Student Course Registration System &bull; &commat; 2026</footer>
 
     <script src="app.js"></script>
-</body>
+  </body>
 </html>
