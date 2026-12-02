@@ -42,7 +42,6 @@ body {
   gap: 1rem;
   padding: 1rem 2rem;
   background-color: var(--second-color);
-  border-bottom: 2px solid var(--third-color);
 }
 .brand {
   display: flex;
@@ -315,7 +314,6 @@ footer {
   margin-top: 3rem;
   padding: 1rem;
   background-color: var(--second-color);
-  border-top: 1px solid var(--third-color);
   color: var(--text-muted);
   font-size: 0.85rem;
   text-align: center;
