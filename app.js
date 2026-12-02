@@ -208,9 +208,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const id = new URLSearchParams(window.location.search).get("id");
     const course = courses[id];
 
-    if (course) {
-      document.title = "WEC | " + course.name;
-
       document.getElementById("courseName").textContent = course.name;
 
       document.getElementById("courseDepartment").textContent =
@@ -241,20 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       const button = document.getElementById("registerBtn");
-
-      if (course.seats === "Capacity Full") {
-        button.textContent = "Capacity Full";
-        button.disabled = true;
-      } else {
-        button.textContent = "Register for Course";
-        button.onclick = function () {
-          registerCourse(course.name);
-        };
-      }
-    } else {
-      document.getElementById("courseName").textContent = "Course Not Found";
-
+     
       document.getElementById("registerBtn").disabled = true;
-    }
   }
 });
